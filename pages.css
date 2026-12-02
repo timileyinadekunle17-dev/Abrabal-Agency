@@ -216,3 +216,6 @@
   #contact .contact-option{padding:15px}
   #contact .contact-option-copy strong{font-size:13px}
 }
+
+/* Transparent Abrabal logo sizing and visibility */
+.brand{gap:0}.brand img{width:132px;height:68px;object-fit:contain;display:block}.footer-logo{width:168px;height:112px;object-fit:contain;display:block}@media(max-width:650px){.brand img{width:112px;height:62px}.footer-logo{width:148px;height:99px}}
