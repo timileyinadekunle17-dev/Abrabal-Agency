@@ -259,7 +259,7 @@
 .reviews-pagination{height:3px;max-width:150px;margin:28px auto 0;overflow:hidden;border-radius:5px;background:#e5deef}
 .reviews-progress{display:block;width:20%;height:100%;border-radius:5px;background:#7542d8;transition:transform .35s,width .35s}
 @media(max-width:900px){.client-reviews-section{padding:78px 0}.reviews-carousel{padding:0 46px}.reviews-track{gap:14px}.review-card{flex-basis:calc((100% - 14px)/2);padding:22px 19px}.review-quote{font-size:12px}}
-@media(max-width:600px){.client-reviews-section{padding:70px 0}.client-reviews-heading{margin-bottom:30px;padding:0 8px}.client-reviews-heading h2{font-size:36px}.client-reviews-heading p{font-size:13px}.reviews-carousel{padding:0 34px}.reviews-track{gap:10px}.review-card{flex-basis:calc((100% - 10px)/2);padding:17px 13px;border-radius:13px}.review-stars{font-size:16px;letter-spacing:1px;margin-bottom:13px}.review-quote{font-size:11px;line-height:1.7;margin-bottom:18px}.review-person{padding-top:12px}.review-person strong{font-size:11px}.review-person span{font-size:9px}.reviews-arrow{width:29px;height:29px}.reviews-arrow svg{width:16px;height:16px}.reviews-pagination{margin-top:20px}}
+@media(max-width:600px){.client-reviews-section{padding:70px 0}.client-reviews-heading{margin-bottom:30px;padding:0 8px}.client-reviews-heading h2{font-size:36px}.client-reviews-heading p{font-size:13px}.reviews-carousel{padding:0 34px}.reviews-track{gap:10px}.review-card{flex-basis:100%;padding:20px 18px;border-radius:14px}.review-stars{font-size:16px;letter-spacing:1px;margin-bottom:13px}.review-quote{font-size:11px;line-height:1.7;margin-bottom:18px}.review-person{padding-top:12px}.review-person strong{font-size:11px}.review-person span{font-size:9px}.reviews-arrow{width:29px;height:29px}.reviews-arrow svg{width:16px;height:16px}.reviews-pagination{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){.reviews-track,.reviews-progress{transition:none}}
 
 </style>
@@ -957,7 +957,7 @@ document.querySelectorAll("[data-ugc-slot]").forEach((frame,index)=>{
 
 
 
-// Client reviews carousel: three cards on desktop and two on mobile.
+// Client reviews carousel: three cards on desktop, two on tablet, and one on mobile.
 (()=>{
  const viewport=document.querySelector(".reviews-viewport");
  const track=document.querySelector(".reviews-track");
@@ -966,7 +966,7 @@ document.querySelectorAll("[data-ugc-slot]").forEach((frame,index)=>{
  const progress=document.querySelector(".reviews-progress");
  if(!viewport||!track||!previous||!next)return;
  let index=0;
- const visibleCount=()=>window.matchMedia("(max-width: 900px)").matches?2:3;
+ const visibleCount=()=>window.matchMedia("(max-width: 600px)").matches?1:(window.matchMedia("(max-width: 900px)").matches?2:3);
  const maxIndex=()=>Math.max(0,track.children.length-visibleCount());
  const step=()=>{const card=track.querySelector(".review-card");return card?card.getBoundingClientRect().width+parseFloat(getComputedStyle(track).gap||0):0};
  const update=()=>{
